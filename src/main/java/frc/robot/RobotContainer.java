@@ -15,6 +15,8 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.Arm.Arm;
+import frc.robot.subsystems.CoralGripper.CoralGripper;
 import frc.robot.subsystems.Drivetrain.Drive;
 import frc.robot.subsystems.Drivetrain.DriveSim;
 import frc.robot.subsystems.Elevator.Elevator;
@@ -29,6 +31,8 @@ public class RobotContainer {
 
   private Drive drivetrain;
   private Elevator elevator;
+  private Arm arm;
+  private CoralGripper coralGripper;
   
   private final CommandXboxController driver = new CommandXboxController(0);
   private final CommandXboxController operator = new CommandXboxController(1);
@@ -43,6 +47,8 @@ public class RobotContainer {
     }
 
     elevator = new Elevator();
+    arm = new Arm();
+    coralGripper = new CoralGripper();
 
     chooser.setDefaultOption("Auto", "Auto");
     SmartDashboard.putData(chooser);
@@ -62,6 +68,9 @@ public class RobotContainer {
       
       operator.a().onTrue(elevator.goToPackage());
       operator.b().onTrue(elevator.goToL3());
+
+      operator.y().onTrue(arm.goToPackage());
+      operator.x().onTrue(arm.horizontal());
   }
 
   /**

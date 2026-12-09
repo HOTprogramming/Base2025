@@ -29,12 +29,12 @@ public class CoralGripper extends SubsystemBase {
     }
 
     public Command goToHpIntake() {
-        return goToFlat().alongWith(intakeRollers()).until(mCoralSensor::getHasCoral)
+        return goToFlat().andThen(intakeRollers()).until(mCoralSensor::getHasCoral)
             .andThen(goToPackage());
     }
 
     public Command goToPackage() {
-        return WristCommand(CoralGripperConstants.kPackage).alongWith(stopRollers());
+        return WristCommand(CoralGripperConstants.kPackage).andThen(stopRollers());
     }
 
     public Command goToScore() {

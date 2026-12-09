@@ -120,7 +120,7 @@ public class WristKraken implements MotorInterface {
 
         target = angle;
         targetActive = true;
-        motor.setControl(positionVoltage.withPosition(angle).withSlot(0));
+        motor.setControl(positionVoltage.withPosition(angle/360.0).withSlot(0));
     }
 
 	@Override
